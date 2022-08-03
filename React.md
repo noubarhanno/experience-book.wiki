@@ -1,6 +1,17 @@
-# Here are some steps that you can use to enable re-rendering enhancement
+# React Experience Book
 
-## the react component will be re-rendered on every state or props change happened:
+This page will contain everything related to react. like best practices, advanced topics, interview Q&A, optimization topics, and more
+
+## Table of content
+- [Performance Optimization](#performance-optimization)
+  - [Re rendering optimization](#react-re-rendering-optimization)
+
+# Performance Optimization
+## React Re Rendering optimization
+
+5 Topics that can be considered for re-rendering performance optimization
+
+**react component will be re-rendered on every state or props change happened:**
 - that's why we use useState to store the data inside the component and manage the values of the state so on every change on the state the component will be re-rendered to respect the changed data and display it properly
 - the cases that are mentioned below need to be aligned with your need, so based on the scenario that you're developing the component for the proper enhancement should be applied, and below are 5 main topics we can consider in preventing unnecessary re-rendering for the component
 

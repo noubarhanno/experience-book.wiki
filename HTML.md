@@ -3,18 +3,19 @@ This page will contain everything I gained as experience in HTML the history, be
 
 ## Table of contents
 
-#Interview
-This section will have few topics about technical Q&A about HTML
+# Interview
+**This section will have a few topics about technical Q&A about HTML**
 
-## Basic
-### Q1. What is HTML
-HTML stands for Hyper Text Markup Language - created in 1991 by Berners lees, it's a markup language that is used to structure the Web page and tell the browser what should be the content and how it should be displayed
+- ## Basic
+  - ### Q1. What is HTML
+    HTML stands for Hyper Text Markup Language - created in 1991 by Berners lees, it's a markup language that is used to structure the Web page 
+    and tell the browser what should be the content and how it should be displayed
 
-### Q2. HTML Features
-- HTML is a scripting unified and independent language, used to structure and display content on webpages
-- HTML is case insensitive you can use tags in lower or upper case
+  - ### Q2. HTML Features
+    - HTML is a scripting unified and independent language, used to structure and display content on webpages
+    - HTML is case insensitive you can use tags in lower or upper case
 
-### Q3. What is the difference between HTML elements and tags
+  - ### Q3. What is the difference between HTML elements and tags
 
 ## Advanced
 

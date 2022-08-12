@@ -3,15 +3,125 @@
 This page will contain everything related to react. like best practices, advanced topics, interview Q&A, optimization topics, and more
 
 ## Table of content
+- [React Building Blocks](#main-building-blocks-of-react)
+- [Quick Interview Topics](#quick-interview-topics)
+  - [React component definition](#react-component-definition)
+- [Javascript to react](#javascript-to-react)
 - [Performance Optimization](#performance-optimization)
   - [Re rendering optimization](#react-re-rendering-optimization)
+
+# Main building blocks of react
+- Components
+- Props
+- State
+
+# Quick interview topics
+- ## React component Definition
+React component is a function placed in the script tag in the HTML document
+```
+<script type="text/jsx">
+  const app = document.getElementById("app")
+
+  function header() {
+     return (<h1>Develop. Preview. Ship. 🚀</h1>)
+   }
+
+  ReactDOM.render(, app)
+</script>
+```
+so the react function returns function at the end
+
+# Javascript to React
+## Javascript DOM Manipulation
+If you want to Render a Basic HTML File to the browser web page you can use basic HTML tags and instruct the webpage how to display them
+```
+<html>
+  <head>
+    <title>Basic web page</title>
+  </head>
+  <body>
+    <div>
+      <h1>First Header</h1>
+    </div>
+  </body>
+</html>
+```
+No using javascript you can interact directly and tell the browser get the initial page structure from the body section, then let javascript to manipulate the DOM with new content, this is useful if you have dynamic content that need some transformation before it get displayed, or if you want to fetch the data from a remote server then display it in the webpage, you need a way to manipulate the HTML document with new content, you can do something like this
+```
+<!-- index.html -->
+<html>
+  <body>
+    <div id="app"></div>
+
+    <script type="text/javascript">
+      // Select the div element with 'app' id
+      const app = document.getElementById('app');
+
+      // Create a new H1 element
+      const header = document.createElement('h1');
+
+      // Create a new text node for the H1 element
+      const headerContent = document.createTextNode(
+        'Develop. Preview. Ship. 🚀',
+      );
+
+      // Append the text to the H1 element
+      header.appendChild(headerContent);
+
+      // Place the H1 element inside the div
+      app.appendChild(header);
+    </script>
+  </body>
+</html>
+```
+Now on time and with large-scale apps, building webpages this way will become a bit tricky especially since you need to deal with a lot of instruction if you want to display a single HTML element and append it to a parent element, for this react comes to live with a very simple command after you import react from unkpg.com to your head script, you can use react-dom, the package responsible to manipulate directly the DOM, you can do something like this 
+
+```
+<!-- index.html -->
+<html>
+  <body>
+    <div id="app"></div>
+
+    <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+
+    <script type="text/javascript">
+      const app = document.getElementById('app');
+      ReactDOM.render(<h1>Develop. Preview. Ship. 🚀</h1>, app);
+    </script>
+  </body>
+</html>
+```
+
+Now this will throw an error tells you that `<h1>` is not a javascript code, for this babel as the transformation tool comes to live which translates the JSX `<h1>` tag inside the `script` tag to become a valid javascript code, then you can do something like this
+
+```
+<html>
+  <body>
+    <div id="app"></div>
+    <script src="https://unpkg.com/react@17/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js"></script>
+    <!-- Babel Script -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/jsx">
+      const app = document.getElementById('app');
+      ReactDOM.render(<h1>Develop. Preview. Ship. 🚀</h1>, app);
+    </script>
+  </body>
+</html>
+```
+
+This is the difference between the imperative and declarative ways of coding
+- **imperative is told the browser how to display the content step by step**
+- **Declarative is the use of a service (react framework) that does everything behind the scene to give you the final result without dealing with DOM directly using a lot of manipulation commands (declare what you want and I will do it for you)**
+
 
 # Performance Optimization
 ## React Re Rendering optimization
 
 5 Topics that can be considered for re-rendering performance optimization
 
-**react component will be re-rendered on every state or props change happened:**
+**react component will be re-rendered on every state or props change that happened:**
 - that's why we use useState to store the data inside the component and manage the values of the state so on every change on the state the component will be re-rendered to respect the changed data and display it properly
 - the cases that are mentioned below need to be aligned with your need, so based on the scenario that you're developing the component for the proper enhancement should be applied, and below are 5 main topics we can consider in preventing unnecessary re-rendering for the component
 

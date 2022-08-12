@@ -3,6 +3,11 @@ This page will contain everything I gained as experience in HTML the history, be
 
 ## Table of contents
 
+# Elements Definitions
+
+- ## What is DOM
+DOM (Document Object Model) is an object representation of HTML elements, which act as a bridge between the code and the user interface which built the structure as a tree using parent and child mechanism **Javascript is used here to listen to user events and manipulate the DOM**
+
 # Interview
 **This section will have a few topics about technical Q&A about HTML**
 

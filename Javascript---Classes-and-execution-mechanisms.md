@@ -6,8 +6,10 @@
   - [Prototype/Constructor Pattern](#prototype/constructor-pattern)
   - [JavaScript Call Stack](#javascript-call-stack)
      - [Javascript execution mechanism](#javascript-execution-mechanism)
+  - [Javascript Event Loop](#Javascript-event-loop)
 
 # Topics Explanation
+
 ## JavaScript execution context
 
 let's take the code below as an example:
@@ -53,6 +55,9 @@ when it reaches for the execution of the function calls javascript object create
 
 Javascript engine is using a call stack to keep tracking and manage the execution context for the global and functions execution contexts
 
+=======================================================================================================================================
+=======================================================================================================================================
+
 ## JavaScript Call Stack
 
 Javascript Uses a call stack to keep track of execution it has information about what function is currently running and what function was invoked within that function
@@ -79,8 +84,41 @@ This is how the call stack takes over the control of the execution step by step 
 
 ![Screen Shot 2022-09-09 at 6 15 51 PM](https://user-images.githubusercontent.com/42891844/189370903-3a2abd5a-ad61-4c37-ad52-bf5891556566.png)
 
+### as Summary
+Javascript uses a call stack to manage the execution of the codes from top to bottom, and because it's a single-threaded language it has only one stack, and this stack has a size, if during the execution this task exceeded the size limit, it throws `stack overflow` error, where it cannot continue, this could be produced when you have recursion function with no stop condition
 
-  
+Javascript executes the code line by line as it is a single-threaded scripting language so it's synchronizes
+
+but on the other hand, javascript can run Asynchronizes functions, which means that it can continue executing functions while the previous function didn't return data yet, for this there is a mechanism called `event loop` to handle the execution of the Asynchronizes functions
+
+=======================================================================================================================================
+=======================================================================================================================================
+
+## Javascript event loop
+
+Since Javascript is single-threaded, it starts executing the code line by line, each function will be added to the top of the stack and start executing it until it reaches the second function then it will also be added to the top of the stack and start executing it
+
+now when we have a function that takes time in execution, javascript will stop any execution until the current function is finished this function is called `blocking function` like the example below
+```js
+function(){
+console.log('first sentense')
+let i = 1000000;
+while (i>0){
+i--;
+}
+console.log('done');
+}()
+```
+in this function, the while loop will take a long time to be executed, then it blocks any other execution until it is finished then I will print done
+
+> imagine on the web, in this mechanism the user cannot interact with the browser until the while loop finishes its job and the page will be hunged
+
+however, in javascript, we have Asynchronize functions where the event loop comes in place to manage the execution of the functions that take time in finishing execution, javascript engine will add the Async function to a callback stack and let the event loop monitor the callstack when the call stack is finished it will take the first item added to the callback and re-put it in the call stack to be executed, but when the call stack is not empty it will start until executing all functions inside the stack then the event loop will pop our the function from the callback and putting it in the call stack for execution
+
+this mechanism will explain why when we have a setTimeout function with 0 time will not be executed immediately but anything below the setTimeout will be executed first before the setTimeout callback executed, that is because the nature of the event loop will look for all the functions that is Async and when it reaches them will put them in a callback stack before start getting them again in the call stack for the execution after all the sync functions got executed
+
+=======================================================================================================================================
+=======================================================================================================================================
 
 ## prototype/constructor pattern
 

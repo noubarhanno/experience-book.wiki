@@ -23,10 +23,11 @@ console.log(p1.getFullName());
 console.log(p2.getFullName());
 ```
 
-in this way we are creating a function that has a prototype property that is referenced an anonymous object and the anonymous object has a constructor property that references a Person function
-Now to add a function as a prorotype we can access directly the prototype property inside Person that is already inherited from the anonymous object
+in this way we are creating a function that has a `prototype` property which is references an anonymous object and the anonymous object has a constructor property that references a Person function
+the Person is a constructor function that holds properties and prototype methods, when you get an instance of the `Person type` you are accessing its prototypes methods
+Now to add a function as a prototype we can access directly the prototype property inside Person that is already inherited from the anonymous object
 
-all this mechanism and pattern was used in ES5 to recreate the same Class in ES6 , it introduce the class keyword where it's a syntactic sugar of prototype/constructor pattern and it encapsulate all into one keyword
+all these mechanisms and pattern was used in ES5 to recreate the same Class in ES6, it introduces the class keyword where it's syntactic sugar of prototype/constructor pattern and it encapsulates all into one keyword
 
 ```js
 class Person {

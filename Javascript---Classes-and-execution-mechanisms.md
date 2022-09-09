@@ -115,7 +115,16 @@ in this function, the while loop will take a long time to be executed, then it b
 
 however, in javascript, we have Asynchronize functions where the event loop comes in place to manage the execution of the functions that take time in finishing execution, javascript engine will add the Async function to a callback stack and let the event loop monitor the callstack when the call stack is finished it will take the first item added to the callback and re-put it in the call stack to be executed, but when the call stack is not empty it will start until executing all functions inside the stack then the event loop will pop our the function from the callback and putting it in the call stack for execution
 
-this mechanism will explain why when we have a setTimeout function with 0 time will not be executed immediately but anything below the setTimeout will be executed first before the setTimeout callback executed, that is because the nature of the event loop will look for all the functions that is Async and when it reaches them will put them in a callback stack before start getting them again in the call stack for the execution after all the sync functions got executed
+this mechanism will explain why when we have a setTimeout function with 0 times will not be executed immediately but anything below the setTimeout will be executed first before the setTimeout callback is executed, that is because the nature of the event loop will look for all the functions that is Async and when it reaches them will put them in a callback stack before start getting them again in the call stack for the execution after all the sync functions got executed
+
+![Screen Shot 2022-09-09 at 6 51 48 PM](https://user-images.githubusercontent.com/42891844/189378991-0f700266-933f-430f-bed2-d5f3e9da5890.png)
+![Screen Shot 2022-09-09 at 6 52 02 PM](https://user-images.githubusercontent.com/42891844/189379044-12abcc2e-743d-4b32-a0d7-220e5b2da8e5.png)
+![Screen Shot 2022-09-09 at 6 52 16 PM](https://user-images.githubusercontent.com/42891844/189379083-3511f995-80de-4088-aa89-ebb1e2f7350e.png)
+
+this picture illustrate the WebAPI, call stack and event loop with callback stacks
+
+![Screen Shot 2022-09-09 at 6 52 52 PM](https://user-images.githubusercontent.com/42891844/189379212-968127ad-b8d8-4cf5-8083-5793ed7e077f.png)
+
 
 =======================================================================================================================================
 =======================================================================================================================================

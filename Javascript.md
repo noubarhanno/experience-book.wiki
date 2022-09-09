@@ -1,6 +1,12 @@
 # Know everything about javascript
 
-## What is prototype/constructor pattern in javascript
+## Table of content
+
+## JavaScript execution context
+
+
+## prototype/constructor pattern
+### What is the prototype/constructor pattern in javascript
 
 in javascript, there is an object inheritance mechanism where the object can inherit prototypes and properties from another object
 
@@ -45,4 +51,11 @@ let p2 = new Person('Jane', 'Doe');
 
 console.log(p1.getFullName());
 console.log(p2.getFullName());
+```
+
+In the Person class, the constructor() is where you can initialize the properties of an instance. JavaScript automatically calls the constructor() method when you instantiate an object of the class.
+
+To verify the fact that classes are special functions, you can use the typeof operator of to check the type of the Person class.
+```js
+console.log(typeof Person); // function
 ```

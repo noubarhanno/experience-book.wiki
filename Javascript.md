@@ -1,14 +1,18 @@
 # Know everything about javascript
 
 ## Table of content
-- [Topics explaination](#topics-explaination)
+- [Scripts](#scripts)
+  - [How scripts works](#how-scripts-works)
+- [Classes and execution mechanisms](#classes-and-execution-mechanisms)
   - [JavaScript execution context](#javaScript-execution-context)
   - [Prototype/Constructor Pattern](#prototype/constructor-pattern)
   - [JavaScript Call Stack](#javascript-call-stack)
      - [Javascript execution mechanism](#javascript-execution-mechanism)
   - [Javascript Event Loop](#Javascript-event-loop)
+# How scripts work
+Scripts are added to the HTML document where we want to do a DOM manipulation
 
-# Topics Explanation
+# Classes and execution mechanisms
 
 ## JavaScript execution context
 

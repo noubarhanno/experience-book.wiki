@@ -131,6 +131,16 @@ remember that not every time you can use these two methods as sometimes it might
 ### API call optimization with react query
 React-Query](https://www.npmjs.com/package/react-query) - this package has a hook called useQuery , which can be used to cache every network request, every time you request a data the hook will get a copy of the cashed data and compare it with the data fetched then only if the data got changed it will provide the new version of the data to the component that causes at the end a re-render , but if the data is the same nothing gonna be changed
 
+what react query will solve:
+- Caching... (possibly the hardest thing to do in programming)
+- Deduping multiple requests for the same data into a single request
+- Updating "out of date" data in the background
+- Knowing when data is "out of date"
+- Reflecting updates to data as quickly as possible
+- Performance optimizations like pagination and lazy loading data
+- Managing memory and garbage collection of server state
+- Memoizing query results with structural sharing
+
 ### Creating Memoized Selectors with Reselect
 [Reselect](https://www.npmjs.com/package/reselect) is a third-party React library for creating memorized selectors. It is commonly used with Redux stores and has amazing features to reduce unnecessary re-renderings.
 

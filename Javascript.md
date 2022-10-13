@@ -11,6 +11,7 @@
   - [Javascript Event Loop](#Javascript-event-loop)
 # How scripts work
 Scripts are added to the HTML document where we want to do a DOM manipulation
+// add more explanation here for later
 
 # Classes and execution mechanisms
 

@@ -9,6 +9,7 @@ This page will contain everything related to react. like best practices, advance
 - [Javascript to react](#javascript-to-react)
 - [Performance Optimization](#performance-optimization)
   - [Re rendering optimization](#react-re-rendering-optimization)
+- [Security](#security)
 
 # Main building blocks of react
 - Components
@@ -157,3 +158,66 @@ we use the useRef() Hook,so we can track the state changes without causing compo
 
 ### Using React Fragments
 React force you to wrap the entire component elements in a single parent wrapper, if that is not necessary you need to consider using fragment as it will have less performance cost in the implementation specially when you have a large scale app
+
+# Security
+
+## 1- XSS
+
+### what is XSS:
+XSS (cross-site scripting) i a technique that the attacker will use in order to inject a malicious script in order to steal sensitive information from the user,
+
+### how XSS works
+XSS works by using DOM manipulation to append a script into HTML document that will be executed by the nature of any browser
+
+consider you have the following code
+
+```html
+<html>
+   <body>
+       <div id="validation">
+       </div>
+       <input placeholder="Enter your referral code below" />
+       <button>Submit</button>
+   </body>
+</html>
+```
+
+```js
+const validationElement=document.getElementById('validation');
+const validationMessage=`Oops! This seems like an invalid referral code.`
+validationElement.append(validationMessage);
+```
+
+because we are using **append()** method we open a vulnerability opportunity to an attacker for XSS attack
+
+if an attacker could somehow update the validation message to become 
+
+```js
+Oops! This seems like an invalid referral code.
+<script>
+  ...
+  alert('Congrats! You've won a prize');
+  ...
+</script>
+```
+ React does solve this by using ReactDOM which is auto scaping any HTML or scripting while rendering something to a JSX it convert every thing to a string before it appends it to the DOM
+
+now if you want to inject an HTML to JSX (getting data from blog) then you need to use the danguereslySetInnerHTML attribute that takes an object with __html attribute then you can pass an HTML , remember React tells you that you are setting HTML **Dangueresly** then you need to specify a way to prevent XSS 
+
+### how to prevent XSS with danguereslySetInnerHTML
+simply by sanitizing your html data using tools like `dompurify`
+
+```js
+import DOMPurify from 'dompurify';
+
+const sanitizedBlog=DOMPurify.sanitize(blog)
+
+return (
+   <div className="App">
+     <div dangerouslySetInnerHTML={{__html: sanitizedBlog}}> </div>
+   </div>
+)
+```
+
+### how about useRef
+if we use useRef as a escape hatches to get direct access to an HTML DOM then don't use ref.current.innerHTML this will open also a vulnerability to an attacker use instead ref.current.innerText 

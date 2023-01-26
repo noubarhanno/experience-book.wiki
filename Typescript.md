@@ -2,8 +2,10 @@
 
 This handbook will include all topics, explanation about typescript and configuration guides
 
+***
+
 ## problems
-In this section i will list down all issues that i faced in my code and give a solution about it
+In this section, i will list down all issues that I faced in my code and give a solution to it
 
 ### window is not defined
 in my react library where i set `lib` attribute to `ES2015` i got an error when i tried to use `window` that it is not defined

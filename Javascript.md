@@ -60,8 +60,7 @@ when it reaches for the execution of the function calls javascript object create
 
 Javascript engine is using a call stack to keep tracking and manage the execution context for the global and functions execution contexts
 
-=======================================================================================================================================
-=======================================================================================================================================
+***
 
 ## JavaScript Call Stack
 
@@ -96,8 +95,7 @@ Javascript executes the code line by line as it is a single-threaded scripting l
 
 but on the other hand, javascript can run Asynchronizes functions, which means that it can continue executing functions while the previous function didn't return data yet, for this there is a mechanism called `event loop` to handle the execution of the Asynchronizes functions
 
-=======================================================================================================================================
-=======================================================================================================================================
+***
 
 ## Javascript event loop
 
@@ -131,8 +129,7 @@ this picture illustrate the WebAPI, call stack and event loop with callback stac
 ![Screen Shot 2022-09-09 at 6 52 52 PM](https://user-images.githubusercontent.com/42891844/189379212-968127ad-b8d8-4cf5-8083-5793ed7e077f.png)
 
 
-=======================================================================================================================================
-=======================================================================================================================================
+***
 
 ## prototype/constructor pattern
 
